@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>College Portal</title>
+    <!-- Tailwind CSS included -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen"> <!-- Tailwind: bg-gray-100 → light background, min-h-screen → full height -->
+
+<!-- ===== Navbar ===== -->
+<nav class="bg-blue-600 text-white p-4 flex justify-between items-center"> <!-- Tailwind: bg-blue-600 → background, text-white → color, p-4 → padding, flex/justify-between/items-center → layout -->
+    <h1 class="font-bold text-xl">College Portal</h1> <!-- font-bold → bold, text-xl → large font -->
+    <div class="space-x-4"> <!-- space-x-4 → spacing between buttons -->
+        <button id="navForm" class="hover:bg-blue-700 px-3 py-1 rounded">Submit Request</button> <!-- hover:bg-blue-700 → hover effect, px/py → padding, rounded → rounded corners -->
+        <button id="navAdmin" class="hover:bg-blue-700 px-3 py-1 rounded">Admin Panel</button>
+    </div>
+</nav>
+
+<!-- ===== Main Content ===== -->
+<div class="p-6 max-w-7xl mx-auto"> <!-- Tailwind: p-6 → padding, max-w-7xl → width, mx-auto → center horizontally -->
+
+    <!-- ===== Submission Form (index starts here) ===== -->
+    <div id="formSection">
+        <h2 class="text-2xl font-bold mb-6 text-gray-800">College Request Form</h2> <!-- text-2xl → large font, mb-6 → margin-bottom, text-gray-800 → color -->
+
+        <form id="requestForm" class="space-y-4 bg-white shadow-lg rounded p-6"> <!-- space-y-4 → vertical spacing, bg-white → background, shadow-lg → shadow, rounded → rounded corners, p-6 → padding -->
+
+            <!-- Name -->
+            <div>
+                <label class="block text-gray-700 font-semibold mb-1">Your Name:</label> <!-- block → display block, text-gray-700 → color, font-semibold → font weight, mb-1 → margin-bottom -->
+                <input type="text" id="name" required class="w-full border rounded px-3 py-2 focus:ring-2 focus:ring-blue-400"> <!-- w-full → full width, border → border, rounded → corners, px/py → padding, focus:ring-2 focus:ring-blue-400 → focus effect -->
+            </div>
+
+            <!-- Branch -->
+            <div>
+                <label class="block text-gray-700 font-semibold mb-1">Branch:</label>
+                <select id="branch" required class="w-full border rounded px-3 py-2 focus:ring-2 focus:ring-blue-400">
+                    <option value="">Select Branch</option>
+                    <option value="CSE">CSE</option>
+                    <option value="ISE">ISE</option>
+                    <option value="AI&ML">AI & ML</option>
+                    <option value="AI&DS">AI & DS</option>
+                    <option value="EEE">EEE</option>
+                    <option value="ECE">ECE</option>
+                </select>
+            </div>
+
+            <!-- Block -->
+            <div>
+                <label class="block text-gray-700 font-semibold mb-1">Block:</label>
+                <select id="block" required class="w-full border rounded px-3 py-2 focus:ring-2 focus:ring-blue-400">
+                    <option value="">Select Block</option>
+                    <option value="A">A</option>
+                    <option value="B">B</option>
+                    <option value="C">C</option>
+                    <option value="D">D</option>
+                </select>
+            </div>
+
+            <!-- Room Number -->
+            <div>
+                <label class="block text-gray-700 font-semibold mb-1">Room Number:</label>
+                <input type="text" id="room" required class="w-full border rounded px-3 py-2 focus:ring-2 focus:ring-blue-400">
+            </div>
+
+            <!-- Issue -->
+            <div>
+                <label class="block text-gray-700 font-semibold mb-1">Request / Issue:</label>
+                <textarea id="issue" required class="w-full border rounded px-3 py-2 h-24 focus:ring-2 focus:ring-blue-400"></textarea> <!-- h-24 → height -->
+            </div>
+
+            <button type="submit" class="w-full bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 rounded">Submit Request</button> <!-- w-full → full width, bg-blue-500 → background, hover:bg-blue-600 → hover effect -->
+        </form>
+
+        <p id="message" class="mt-4 text-center font-medium text-green-600"></p> <!-- mt-4 → margin-top, text-center, text-green-600 → success message -->
+    </div>
+    <!-- ===== Submission Form ends here ===== -->
+
+    <!-- ===== Admin Panel (admin starts here) ===== -->
+    <div id="adminSection" class="hidden">
+        <h2 class="text-2xl font-bold mb-4 text-gray-800">Admin Panel - Student Requests</h2>
+
+        <div class="overflow-x-auto bg-white shadow rounded">
+            <table class="min-w-full text-gray-700">
+                <thead class="bg-gray-200">
+                    <tr>
+                        <th class="py-2 px-4">Name</th>
+                        <th class="py-2 px-4">Branch</th>
+                        <th class="py-2 px-4">Block</th>
+                        <th class="py-2 px-4">Room</th>
+                        <th class="py-2 px-4">Issue</th>
+                        <th class="py-2 px-4">Date</th>
+                        <th class="py-2 px-4">Status</th>
+                        <th class="py-2 px-4">Action</th>
+                    </tr>
+                </thead>
+                <tbody id="requestsTable"></tbody>
+            </table>
+        </div>
+
+        <!-- Pagination -->
+        <div class="flex justify-center items-center mt-4 space-x-2">
+            <button id="prevPage" class="bg-gray-300 hover:bg-gray-400 px-3 py-1 rounded">Prev</button>
+            <span id="currentPage" class="font-semibold">1</span>
+            <button id="nextPage" class="bg-gray-300 hover:bg-gray-400 px-3 py-1 rounded">Next</button>
+        </div>
+    </div>
+    <!-- ===== Admin Panel ends here ===== -->
+
+</div> <!-- main content ends -->
+
+<script src="app.js"></script> <!-- JS logic -->
+</body>
+</html>
